@@ -43,6 +43,84 @@ export type FeaturedSlide = {
   };
 };
 
+export type SiteDictionary = {
+  metaTitle: string;
+  metaDescription: string;
+  brandTag: string;
+  labels: {
+    year: string;
+    mileage: string;
+    horsepower: string;
+    price: string;
+    location: string;
+  };
+  nav: {
+    menu: string;
+    collection: string;
+    garage: string;
+    about: string;
+    details: string;
+    quickLinks: string;
+    close: string;
+    searchHint: string;
+    searchPlaceholder: string;
+    searchNoResults: string;
+    language: string;
+  };
+  hero: {
+    availability: string;
+    previous: string;
+    next: string;
+    scrollHint: string;
+    viewDetail: string;
+    fullDetails: string;
+  };
+  overview: {
+    kicker: string;
+    title: string;
+    body: string;
+    cards: Array<{ title: string; body: string }>;
+  };
+  garage: {
+    kicker: string;
+    title: string;
+    body: string;
+    selector: string;
+    selectorLabel: string;
+    hint: string;
+    viewHint: string;
+    badge: string;
+    arButton: string;
+    arStatusReady: string;
+    arStatusLoading: string;
+    arStatusDesktop: string;
+    arStatusUnsupported: string;
+    arStatusActive: string;
+    arStatusFailed: string;
+    qrHeader: string;
+    qrHint: string;
+  };
+  collection: {
+    kicker: string;
+    title: string;
+    body: string;
+    viewMore: string;
+    garageAction: string;
+  };
+  details: {
+    kicker: string;
+    title: string;
+    body: string;
+    primary: string;
+    secondary: string;
+  };
+  footer: {
+    note: string;
+    builtWith: string;
+    rights: string;
+  };
+};
+
 export const featuredSlides: FeaturedSlide[] = [
   {
     id: "TAYCAN-S",
@@ -51,7 +129,7 @@ export const featuredSlides: FeaturedSlide[] = [
     price: "$194,900",
     location: "Stuttgart, Germany",
     imagePath: "/cars/car-03.png",
-    modelPath: "/cars/models/car-03/scene.gltf",
+    modelPath: "/cars/models/car-03/scene.glb",
     alt: "Porsche Taycan Turbo S",
     specs: {
       year: "2024",
@@ -80,7 +158,7 @@ export const featuredSlides: FeaturedSlide[] = [
     price: "$160,700",
     location: "Saxony, Germany",
     imagePath: "/cars/car-02.png",
-    modelPath: "/cars/models/car-02/scene.gltf",
+    modelPath: "/cars/models/car-02/scene.glb",
     alt: "718 Cayman GT4 RS",
     specs: {
       year: "2023",
@@ -109,7 +187,7 @@ export const featuredSlides: FeaturedSlide[] = [
     price: "$197,200",
     location: "Baden-Württemberg",
     imagePath: "/cars/car-01.png",
-    modelPath: "/cars/models/car-01/scene.gltf",
+    modelPath: "/cars/models/car-01/scene.glb",
     alt: "Porsche 911 GT3 in Racing Yellow",
     specs: {
       year: "2024",
@@ -133,24 +211,36 @@ export const featuredSlides: FeaturedSlide[] = [
   },
 ];
 
-export const dictionaries: Record<Locale, any> = {
+export const dictionaries: Record<Locale, SiteDictionary> = {
   en: {
     metaTitle: "porsche. Premium Showcase",
+    metaDescription: "A full-screen Porsche collector showcase with scroll-timed 3D models, interactive studio garage, and mobile AR.",
+    brandTag: "Collector Studio",
     labels: {
       year: "Production",
       mileage: "Distance",
       horsepower: "Output",
+      price: "Valuation",
+      location: "Location",
     },
     nav: {
+      menu: "Navigation menu",
       collection: "Collection",
       garage: "Garage",
       about: "About",
-      quickLinks: "Quick Access",
+      details: "Engineering",
+      quickLinks: "Search & Quick Access",
       close: "Dismiss",
-      searchHint: "Jump to section...",
+      searchHint: "Jump to section or model...",
+      searchPlaceholder: "Search models or sections...",
+      searchNoResults: "No matching models or sections",
+      language: "Select language",
     },
     hero: {
       availability: "Available Now",
+      previous: "Previous vehicle",
+      next: "Next vehicle",
+      scrollHint: "Scroll to explore",
       viewDetail: "View Details",
       fullDetails: "Registry Detail",
     },
@@ -169,14 +259,26 @@ export const dictionaries: Record<Locale, any> = {
       title: "Model Configurator",
       body: "Experience our finest selection in a controlled studio environment. Interact with full 3D fidelity.",
       selector: "Select Model",
-      hint: "Drag to rotate view",
+      selectorLabel: "Select Model",
+      hint: "Drag to rotate view · Scroll to zoom",
+      viewHint: "Drag to rotate view · Scroll to zoom",
       badge: "Full 3D",
+      arButton: "View in Your Space",
+      arStatusReady: "AR Ready",
+      arStatusLoading: "Preparing 3D & AR...",
+      arStatusDesktop: "AR on Mobile · Scan QR",
+      arStatusUnsupported: "AR Unavailable on This Browser",
+      arStatusActive: "AR Session Active",
+      arStatusFailed: "AR Failed to Launch",
+      qrHeader: "AR View",
+      qrHint: "Scan with mobile",
     },
     collection: {
       kicker: "Registry",
       title: "Active Collection",
       body: "Our curated lineup of high-performance vehicles, each with a unique narrative.",
-      viewMore: "Inspect",
+      viewMore: "Inspect in Garage",
+      garageAction: "Inspect in Garage",
     },
     details: {
       kicker: "Focus",
@@ -193,21 +295,33 @@ export const dictionaries: Record<Locale, any> = {
   },
   es: {
     metaTitle: "porsche. Exhibición Premium",
+    metaDescription: "Exhibición de colección Porsche con modelos 3D sincronizados al desplazamiento, garaje interactivo y realidad aumentada.",
+    brandTag: "Estudio Colección",
     labels: {
       year: "Producción",
       mileage: "Distancia",
       horsepower: "Potencia",
+      price: "Valoración",
+      location: "Ubicación",
     },
     nav: {
+      menu: "Menú de navegación",
       collection: "Colección",
       garage: "Garaje",
       about: "Nosotros",
-      quickLinks: "Acceso Rápido",
+      details: "Ingeniería",
+      quickLinks: "Búsqueda y Acceso Rápido",
       close: "Cerrar",
-      searchHint: "Saltar a sección...",
+      searchHint: "Saltar a sección o modelo...",
+      searchPlaceholder: "Buscar modelos o secciones...",
+      searchNoResults: "Sin coincidencias",
+      language: "Seleccionar idioma",
     },
     hero: {
       availability: "Disponible",
+      previous: "Vehículo anterior",
+      next: "Siguiente vehículo",
+      scrollHint: "Desplaza para explorar",
       viewDetail: "Ver Detalles",
       fullDetails: "Detalle del Registro",
     },
@@ -216,7 +330,7 @@ export const dictionaries: Record<Locale, any> = {
       title: "El Estándar del Coleccionista",
       body: "Redefinimos la experiencia de adquisición automotriz a través de la fidelidad digital y la transparencia histórica.",
       cards: [
-        { title: "Autenticicón", body: "Cada vehículo se somete a una rigurosa inspección de 150 puntos." },
+        { title: "Autenticación", body: "Cada vehículo se somete a una rigurosa inspección de 150 puntos." },
         { title: "Logística Global", body: "Entrega de guante blanco en su puerta, en cualquier lugar." },
         { title: "Curación", body: "Solo los modelos más significativos con procedencia documentada." },
       ],
@@ -225,15 +339,27 @@ export const dictionaries: Record<Locale, any> = {
       kicker: "El Taller",
       title: "Configurador",
       body: "Experimente nuestra selección en un estudio controlado. Interacción 3D de alta fidelidad.",
-      selector: "Seleccionar",
-      hint: "Arrastre para rotar",
+      selector: "Seleccionar Modelo",
+      selectorLabel: "Seleccionar Modelo",
+      hint: "Arrastre para rotar · Rueda para zoom",
+      viewHint: "Arrastre para rotar · Rueda para zoom",
       badge: "3D Real",
+      arButton: "Ver en Tu Espacio",
+      arStatusReady: "AR Listo",
+      arStatusLoading: "Preparando 3D y AR...",
+      arStatusDesktop: "AR en Móvil · Escanea QR",
+      arStatusUnsupported: "AR No Disponible",
+      arStatusActive: "Sesión AR Activa",
+      arStatusFailed: "Error al Iniciar AR",
+      qrHeader: "Vista AR",
+      qrHint: "Escanea con móvil",
     },
     collection: {
       kicker: "Registro",
       title: "Colección Activa",
       body: "Nuestra selección de vehículos de alto rendimiento, cada uno con una historia única.",
-      viewMore: "Inspeccionar",
+      viewMore: "Inspeccionar en Garaje",
+      garageAction: "Inspeccionar en Garaje",
     },
     details: {
       kicker: "Enfoque",
@@ -250,21 +376,33 @@ export const dictionaries: Record<Locale, any> = {
   },
   de: {
     metaTitle: "porsche. Premium-Showcase",
+    metaDescription: "Ein Vollbild-Porsche-Sammler-Showcase mit scrollgesteuerten 3D-Modellen, interaktivem Studio-Konfigurator und mobilem AR.",
+    brandTag: "Sammler-Atelier",
     labels: {
       year: "Produktion",
       mileage: "Laufleistung",
       horsepower: "Leistung",
+      price: "Bewertung",
+      location: "Standort",
     },
     nav: {
+      menu: "Navigationsmenü",
       collection: "Kollektion",
       garage: "Garage",
       about: "Über",
-      quickLinks: "Schnellzugriff",
+      details: "Technik",
+      quickLinks: "Suche & Schnellzugriff",
       close: "Schließen",
       searchHint: "Zum Bereich springen...",
+      searchPlaceholder: "Modelle oder Bereiche suchen...",
+      searchNoResults: "Keine Treffer gefunden",
+      language: "Sprache wählen",
     },
     hero: {
       availability: "Sofort Verfügbar",
+      previous: "Vorheriges Fahrzeug",
+      next: "Nächstes Fahrzeug",
+      scrollHint: "Scrollen zum Entdecken",
       viewDetail: "Details Anzeigen",
       fullDetails: "Register Details",
     },
@@ -283,14 +421,26 @@ export const dictionaries: Record<Locale, any> = {
       title: "Konfigurator",
       body: "Erleben Sie unsere Auswahl in einer Studioumgebung. Volle 3D-Präzision.",
       selector: "Modell Wählen",
-      hint: "Zum Drehen ziehen",
+      selectorLabel: "Modell Wählen",
+      hint: "Zum Drehen ziehen · Scrollen zum Zoomen",
+      viewHint: "Zum Drehen ziehen · Scrollen zum Zoomen",
       badge: "Echtes 3D",
+      arButton: "Im Raum Ansehen",
+      arStatusReady: "AR Bereit",
+      arStatusLoading: "3D & AR wird geladen...",
+      arStatusDesktop: "AR Mobil · QR Scannen",
+      arStatusUnsupported: "AR Nicht Verfügbar",
+      arStatusActive: "AR-Sitzung Aktiv",
+      arStatusFailed: "AR-Start Fehlgeschlagen",
+      qrHeader: "AR-Ansicht",
+      qrHint: "Mit Handy scannen",
     },
     collection: {
       kicker: "Register",
       title: "Aktive Kollektion",
       body: "Unsere Auswahl an Hochleistungsfahrzeugen, jedes mit einer eigenen Geschichte.",
-      viewMore: "Ansehen",
+      viewMore: "In Garage Ansehen",
+      garageAction: "In Garage Ansehen",
     },
     details: {
       kicker: "Fokus",
@@ -307,21 +457,33 @@ export const dictionaries: Record<Locale, any> = {
   },
   ja: {
     metaTitle: "porsche. プレミアムショーケース",
+    metaDescription: "スクロール連動3Dモデル、インタラクティブガレージ、モバイルARを備えたポルシェ・コレクターショーケース。",
+    brandTag: "コレクタースタジオ",
     labels: {
       year: "生産年度",
       mileage: "走行距離",
       horsepower: "出力",
+      price: "価格",
+      location: "所在地",
     },
     nav: {
+      menu: "ナビゲーションメニュー",
       collection: "コレクション",
       garage: "ガレージ",
       about: "概要",
-      quickLinks: "クイックアクセス",
+      details: "エンジニアリング",
+      quickLinks: "検索とクイックアクセス",
       close: "閉じる",
       searchHint: "セクションへ...",
+      searchPlaceholder: "モデルやセクションを検索...",
+      searchNoResults: "一致する結果がありません",
+      language: "言語を選択",
     },
     hero: {
       availability: "購入可能",
+      previous: "前の車両",
+      next: "次の車両",
+      scrollHint: "スクロールして探索",
       viewDetail: "詳細を見る",
       fullDetails: "登録詳細",
     },
@@ -340,14 +502,26 @@ export const dictionaries: Record<Locale, any> = {
       title: "コンフィギュレーター",
       body: "スタジオ環境での精鋭セレクション。フル3Dの忠実度をご体験ください。",
       selector: "モデル選択",
-      hint: "ドラッグで回転",
+      selectorLabel: "モデル選択",
+      hint: "ドラッグで回転 · スクロールで拡大",
+      viewHint: "ドラッグで回転 · スクロールで拡大",
       badge: "フル3D",
+      arButton: "自分の空間で見る",
+      arStatusReady: "AR準備完了",
+      arStatusLoading: "3D & ARを準備中...",
+      arStatusDesktop: "モバイルAR · QRをスキャン",
+      arStatusUnsupported: "このブラウザはAR非対応です",
+      arStatusActive: "ARセッション起動中",
+      arStatusFailed: "ARの起動に失敗しました",
+      qrHeader: "ARビュー",
+      qrHint: "スマホでスキャン",
     },
     collection: {
       kicker: "レジストリ",
       title: "アクティブコレクション",
       body: "独自の物語を持つ、高性能車両の厳選ラインナップ。",
-      viewMore: "詳細情報",
+      viewMore: "ガレージで確認",
+      garageAction: "ガレージで確認",
     },
     details: {
       kicker: "フォーカス",
