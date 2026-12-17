@@ -40,6 +40,7 @@ type ModelStageProps = {
   /** Scroll-driven rotation offset for hero (degrees, 0 = default side view) */
   scrollRotation?: number;
   arButtonLabel?: string;
+  onLoadProgress?: (progress: number) => void;
   onStatusChange?: (status: {
     modelStatus: ModelLoadStatus;
     arState: ArViewerState;
@@ -54,6 +55,7 @@ export function ModelStage({
   hoverRotation = false,
   scrollRotation = 0,
   arButtonLabel = "View in Your Space",
+  onLoadProgress,
   onStatusChange,
 }: ModelStageProps) {
   const [viewerReady, setViewerReady] = useState(false);
@@ -64,7 +66,9 @@ export function ModelStage({
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<ModelViewerElement | null>(null);
   const onStatusChangeRef = useRef(onStatusChange);
+  const onLoadProgressRef = useRef(onLoadProgress);
   onStatusChangeRef.current = onStatusChange;
+  onLoadProgressRef.current = onLoadProgress;
 
   const shouldUseModel = Boolean(slide.modelPath);
   const className = `model-viewer model-viewer-${variant}`;
@@ -131,6 +135,7 @@ export function ModelStage({
       const canAr = Boolean(el.canActivateAR);
       setHasModelError(false);
       setModelStatus("ready");
+      onLoadProgressRef.current?.(1);
       onStatusChangeRef.current?.({
         modelStatus: "ready",
         arState: canAr ? "ready" : "unsupported",
@@ -138,9 +143,17 @@ export function ModelStage({
       });
     };
 
+    const handleProgress = (event: Event) => {
+      const detail = (event as CustomEvent<{ totalProgress?: number }>).detail;
+      if (typeof detail?.totalProgress === "number") {
+        onLoadProgressRef.current?.(detail.totalProgress);
+      }
+    };
+
     const handleError = () => {
       setHasModelError(true);
       setModelStatus("error");
+      onLoadProgressRef.current?.(1);
       onStatusChangeRef.current?.({
         modelStatus: "error",
         arState: "failed",
@@ -174,6 +187,7 @@ export function ModelStage({
       }
     };
 
+    el.addEventListener("progress", handleProgress);
     el.addEventListener("error", handleError);
     el.addEventListener("load", syncReadyState);
     el.addEventListener("ar-status", handleArStatus);
@@ -184,6 +198,7 @@ export function ModelStage({
     }
 
     return () => {
+      el.removeEventListener("progress", handleProgress);
       el.removeEventListener("error", handleError);
       el.removeEventListener("load", syncReadyState);
       el.removeEventListener("ar-status", handleArStatus);
@@ -241,6 +256,8 @@ export function ModelStage({
       props["reveal"] = "auto";
       props["ar"] = "";
       props["ar-modes"] = "webxr scene-viewer quick-look";
+      props["ar-placement"] = "floor";
+      props["ar-scale"] = "auto";
     } else {
       props["disable-zoom"] = "";
       props["poster"] = slide.imagePath;

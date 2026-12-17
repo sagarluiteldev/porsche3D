@@ -119,6 +119,21 @@ export type SiteDictionary = {
     builtWith: string;
     rights: string;
   };
+  preloader: {
+    telemetryLabel: string;
+    calibrating: string;
+    ready: string;
+    skip: string;
+  };
+  arPage: {
+    backToShowcase: string;
+    loadingModel: string;
+    scaleReal: string;
+    scaleFree: string;
+    hint: string;
+    unsupportedHint: string;
+    errorText: string;
+  };
 };
 
 export const featuredSlides: FeaturedSlide[] = [
@@ -292,6 +307,21 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
       builtWith: "Built with Next.js & Framer Motion",
       rights: "© 2026 porsche.",
     },
+    preloader: {
+      telemetryLabel: "Telemetry Check",
+      calibrating: "Calibrating 3D Chassis",
+      ready: "Track Ready",
+      skip: "Enter Showcase",
+    },
+    arPage: {
+      backToShowcase: "Showcase",
+      loadingModel: "Loading 3D & AR...",
+      scaleReal: "1:1 Scale",
+      scaleFree: "Pinch Scale",
+      hint: "Drag to orbit · Pinch to zoom · Tap below for AR",
+      unsupportedHint: "Open this page in Safari (iOS) or Chrome (Android) for AR placement.",
+      errorText: "Unable to load 3D model.",
+    },
   },
   es: {
     metaTitle: "porsche. Exhibición Premium",
@@ -372,6 +402,21 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
       note: "Curando la excelencia desde 1948.",
       builtWith: "Creado con Next.js y Framer Motion",
       rights: "© 2026 porsche.",
+    },
+    preloader: {
+      telemetryLabel: "Control Telemetría",
+      calibrating: "Calibrando Chasis 3D",
+      ready: "Listo en Pista",
+      skip: "Entrar",
+    },
+    arPage: {
+      backToShowcase: "Exhibición",
+      loadingModel: "Cargando 3D y AR...",
+      scaleReal: "Escala 1:1",
+      scaleFree: "Escala Libre",
+      hint: "Arrastra para rotar · Pellizca para zoom · Toca abajo para AR",
+      unsupportedHint: "Abre esta página en Safari (iOS) o Chrome (Android) para usar AR.",
+      errorText: "No se pudo cargar el modelo 3D.",
     },
   },
   de: {
@@ -454,6 +499,21 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
       builtWith: "Erstellt mit Next.js & Framer Motion",
       rights: "© 2026 porsche.",
     },
+    preloader: {
+      telemetryLabel: "Telemetrie-Check",
+      calibrating: "3D-Chassis kalibrieren",
+      ready: "Startklar",
+      skip: "Überspringen",
+    },
+    arPage: {
+      backToShowcase: "Showcase",
+      loadingModel: "3D & AR wird geladen...",
+      scaleReal: "Maßstab 1:1",
+      scaleFree: "Frei skalierbar",
+      hint: "Ziehen zum Drehen · Zoomen · Unten für AR tippen",
+      unsupportedHint: "Für AR in Safari (iOS) oder Chrome (Android) öffnen.",
+      errorText: "3D-Modell konnte nicht geladen werden.",
+    },
   },
   ja: {
     metaTitle: "porsche. プレミアムショーケース",
@@ -534,6 +594,21 @@ export const dictionaries: Record<Locale, SiteDictionary> = {
       note: "1948年以来、卓越性を追求。",
       builtWith: "Next.jsとFramer Motionで構築",
       rights: "© 2026 porsche.",
+    },
+    preloader: {
+      telemetryLabel: "テレメトリー確認",
+      calibrating: "3Dシャシー調整中",
+      ready: "走行準備完了",
+      skip: "スキップ",
+    },
+    arPage: {
+      backToShowcase: "ショーケース",
+      loadingModel: "3D & ARを読み込み中...",
+      scaleReal: "1:1 実寸",
+      scaleFree: "自由サイズ",
+      hint: "ドラッグで回転 · ピンチで拡大 · 下のボタンでAR起動",
+      unsupportedHint: "AR表示にはiOSのSafariまたはAndroidのChromeで開いてください。",
+      errorText: "3Dモデルを読み込めませんでした。",
     },
   },
 };

@@ -8,6 +8,7 @@ import QRCode from "qrcode";
 import { CrestIcon } from "@/components/CrestIcon";
 import { GarageViewer } from "@/components/GarageViewer";
 import { ModelStage } from "@/components/ModelStage";
+import { RacingPreloader } from "@/components/RacingPreloader";
 import { smoothScrollTo } from "@/components/SmoothScroll";
 import {
   dictionaries,
@@ -57,6 +58,9 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState("");
+  const [preloaderDone, setPreloaderDone] = useState(false);
+  const [heroProgress, setHeroProgress] = useState(0);
+  const [heroReady, setHeroReady] = useState(false);
 
   const lastIndex = featuredSlides.length - 1;
   const activeSlide = featuredSlides[activeIndex];
@@ -86,10 +90,10 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
     }
   }, [locale]);
 
-  // Generate QR code locally (no external network dependency)
+  // Generate QR code locally pointing to the dedicated fast mobile 3D/AR route
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const url = `${window.location.origin}/${locale}?car=${garageSlide.id}#garage`;
+    const url = `${window.location.origin}/${locale}/ar?car=${garageSlide.id}`;
     let cancelled = false;
 
     void QRCode.toDataURL(url, {
@@ -327,6 +331,20 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
     }
   };
 
+  const handleHeroProgress = useCallback((p: number) => {
+    setHeroProgress(p);
+  }, []);
+
+  const handleHeroStatus = useCallback((status: { modelStatus: string }) => {
+    if (status.modelStatus === "ready" || status.modelStatus === "error") {
+      setHeroReady(true);
+    }
+  }, []);
+
+  const handlePreloaderComplete = useCallback(() => {
+    setPreloaderDone(true);
+  }, []);
+
   const heroStyle = {
     "--accent-top": activeSlide.accent.top,
     "--accent-haze": activeSlide.accent.haze,
@@ -341,7 +359,18 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
   } as CSSProperties;
 
   return (
-    <main className="page-shell">
+    <>
+      {!preloaderDone && (
+        <RacingPreloader
+          slide={featuredSlides[0]}
+          copy={copy.preloader}
+          loadProgress={heroProgress}
+          modelReady={heroReady}
+          onComplete={handlePreloaderComplete}
+        />
+      )}
+
+      <main className="page-shell">
       <section
         ref={heroRef}
         className="hero-track"
@@ -650,6 +679,8 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
                       slide={slide}
                       priority={index === 0}
                       variant="hero"
+                      onLoadProgress={index === 0 ? handleHeroProgress : undefined}
+                      onStatusChange={index === 0 ? handleHeroStatus : undefined}
                     />
                   </div>
                 ))}
@@ -1026,5 +1057,6 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
         </motion.div>
       </footer>
     </main>
+    </>
   );
 }
